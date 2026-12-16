@@ -8,7 +8,7 @@ from app_model.db import connect_database
 from app_model.records import count_records, get_all_records, get_columns, search_records
 from app_model.session import require_login
 
-st.set_page_config(page_title="Data", layout="wide")
+st.set_page_config(page_title="Data",page_icon="📋", layout="wide")
 require_login()
 
 st.title("Data")
@@ -41,4 +41,10 @@ df = df.sort_values(sort_column, ascending=not largest_first)
 
 st.caption(f"Showing {len(df)} of {count_records(conn)} rows")
 st.dataframe(df, hide_index=True)
+st.download_button(
+    "⬇️ Download as CSV",
+    df.to_csv(index=False).encode("utf-8"),
+    file_name="data.csv",
+    mime="text/csv",
+)
 conn.close()
